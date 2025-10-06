@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EggFriedRice</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  </head>
+<body>
+
+  <!-- Back to Top Button -->
+<button id="backToTop" title="Go to top">
+  ↑
+</button>
+
+
+<!-- Navbar -->
+<header>
+  <div class="nav-container">
+    <div class="logo">
+      <a href="#home" class="logo-link">
+        <img src="Logo 1.png" alt="Logo" />
+      </a>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#whyus">Why Us</a></li>
+        <li><a href="#contact">Top Up Now</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+</header>
+
+
+
+<!-- Home -->
+<section id="home">
+  <h1>Welcome to EggFriedRice</h1>
+  <p>Your one-stop shop for MLBB skins, diamonds and pilot service since 2021.</p>
+  
+  <!-- Added TOP UP NOW button -->
+  <a href="#contact" class="home-topup-btn">TOP UP NOW</a>
+</section>
+
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We are here to give you quality products and services that will enhance your gaming experience.</p>
+  </section>
+
+  <!-- Services -->
+<!-- Services Section -->
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services-container">
+    <div class="service-box">
+      <img src="prod2.jpg" alt="Service 1">
+      <h3>Pilot Service</h3>
+      <p>MLBB Rank Up Pilot.</p>
+    </div>
+    <div class="service-box">
+      <img src="prod1.png" alt="Service 1">
+      <h3>Top Up Service</h3>
+      <p>MLBB Discounted Diamonds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonials-container">
+
+    <!-- Testimonial 1 -->
+    <div class="testimonial-box">
+      <img src="profile1.jpg" alt="Customer 1" class="testimonial-img">
+      <h3>Erin Espedido</h3>
+      <p class="role">Regular Customer</p>
+      <p class="message">"Super trusted seller! Naka-receive ako agad ng diamonds within minutes. Sulit ang price at legit service!"</p>
+      <div class="stars">
+        ★★★★★
+      </div>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div class="testimonial-box">
+      <img src="profile2.jpg" alt="Customer 2" class="testimonial-img">
+      <h3>Rose Joan</h3>
+      <p class="role">Satisfied Gamer</p>
+      <p class="message">"Napaka-responsive ng admin. Ang bilis mag-top up, at sobrang safe mag-transact. Highly recommended!"</p>
+      <div class="stars">
+        ★★★★★
+      </div>
+    </div>
+
+    <!-- Testimonial 3 -->
+    <div class="testimonial-box">
+      <img src="profile3.jpg" alt="Customer 3" class="testimonial-img">
+      <h3>Jay Villanueva</h3>
+      <p class="role">Pilot Service User</p>
+      <p class="message">"Maasahan at magaling mag-pilot. Na-rank up ako agad! Honest and smooth transaction!"</p>
+      <div class="stars">
+        ★★★★★
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="whyus">
+  <h2>Why Us???</h2>
+  <div class="services-container">
+    <div class="service-box">
+      <img src="whyus1.png" alt="Product 1">
+      <h3>Safe and Trusted</h3>
+      <p>Trusted and Verified Seller.</p>
+    </div>
+    <div class="service-box">
+      <img src="whyus2.png" alt="Product 2">
+      <h3>Instant and Fast</h3>
+      <p>Instant Result in Pilot Service.</p>
+    </div>
+    <div class="service-box">
+      <img src="whyus3.png" alt="Product 3">
+      <h3>Flexible and Reliable</h3>
+      <p>Liable in any concerns.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOP UP NOW Section -->
+<section id="contact">
+  <h2>TOP UP NOW</h2>
+  <div class="topup-container">
+    <p>Message us directly to top up your MLBB Diamonds or request Pilot Service!</p>
+    <a href="https://m.me/eggfriedricemlbb.store" target="_blank" class="messenger-btn">
+      <i class='bx bxl-messenger'></i> Send Message
+    </a>
+  </div>
+</section>
+
+
+  <script>
+
+(function(){
+  const hamburger = document.getElementById('hamburger');
+  const mobilePanel = document.getElementById('mobile-panel');
+  const mobileClose = document.getElementById('mobile-close');
+
+  if (!hamburger || !mobilePanel) return;
+
+  // Open panel
+  function openPanel() {
+    mobilePanel.classList.add('open');
+    mobilePanel.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+  }
+
+  // Close panel
+  function closePanel() {
+    mobilePanel.classList.remove('open');
+    mobilePanel.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+  }
+
+  // Toggle on hamburger click - stop other handlers
+  hamburger.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (mobilePanel.classList.contains('open')) closePanel();
+    else openPanel();
+  }, {passive: true});
+
+  // close button
+  mobileClose.addEventListener('click', function (e) {
+    e.stopPropagation();
+    closePanel();
+  });
+
+  // close when tapping a link inside the panel
+  mobilePanel.addEventListener('click', function (e) {
+    const a = e.target.closest('a');
+    if (a) {
+      // allow anchor navigation (smooth-scroll script handles scrolling)
+      closePanel();
+    }
+  });
+
+  // close when clicking outside the panel
+  document.addEventListener('click', function (e) {
+    if (!mobilePanel.contains(e.target) && !hamburger.contains(e.target)) {
+      closePanel();
+    }
+  });
+
+  // handle Escape key to close
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePanel();
+  });
+})();
+
+    // Back to Top Button
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+    backToTop.style.display = "flex";
+  } else {
+    backToTop.style.display = "none";
+  }
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+  // cache DOM
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("nav-links");
+  const header = document.querySelector("header");
+  const navAnchors = document.querySelectorAll("nav ul li a");
+  const sections = document.querySelectorAll("section");
+
+  // mobile toggle
+  hamburger.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+  // keep CSS variable --header-height in sync with actual header height
+  function updateHeaderHeightVar() {
+    const h = header.offsetHeight;
+    document.documentElement.style.setProperty("--header-height", h + "px");
+  }
+  window.addEventListener("resize", updateHeaderHeightVar);
+  updateHeaderHeightVar();
+
+  // smooth-scroll with offset + active / ripple + close mobile nav
+  navAnchors.forEach(link => {
+    link.addEventListener("click", function(e) {
+      e.preventDefault();
+      const targetSelector = this.getAttribute("href");
+      const target = document.querySelector(targetSelector);
+      if (!target) return;
+
+      const headerHeight = header.offsetHeight;
+      const targetTop = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 8);
+
+      window.scrollTo({ top: targetTop, behavior: "smooth" });
+
+      navAnchors.forEach(a => a.classList.remove("active"));
+      this.classList.add("active");
+
+      this.classList.add("clicked");
+      setTimeout(() => this.classList.remove("clicked"), 500);
+
+      navLinks.classList.remove("active");
+    });
+  });
+
+  // make logo click behave like nav
+  const logoLink = document.querySelector(".logo-link");
+  if (logoLink) {
+    logoLink.addEventListener("click", function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (!target) return;
+      const headerHeight = header.offsetHeight;
+      const targetTop = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 8);
+      window.scrollTo({ top: targetTop, behavior: "smooth" });
+      navAnchors.forEach(a => a.classList.remove("active"));
+      document.querySelector('nav ul li a[href="#home"]').classList.add("active");
+    });
+  }
+
+  // 🔥 Highlight active nav item on scroll
+  window.addEventListener("scroll", () => {
+    let current = "";
+    const headerHeight = header.offsetHeight;
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - headerHeight - 20;
+      if (pageYOffset >= sectionTop) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navAnchors.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+
+  // Reveal sections on scroll
+const allSections = document.querySelectorAll("section");
+
+function revealSections() {
+  const triggerBottom = window.innerHeight * 0.85;
+  allSections.forEach(sec => {
+    const boxTop = sec.getBoundingClientRect().top;
+    if (boxTop < triggerBottom) {
+      sec.classList.add("show");
+    }
+  });
+}
+window.addEventListener("scroll", revealSections);
+window.addEventListener("load", revealSections);
+
+
+</script>
+
+<div class="tech-shape one"></div>
+<div class="tech-shape two"></div>
+<div class="tech-shape three"></div>
+
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo + Tagline -->
+    <div class="footer-section brand">
+      <a href="#home" class="logo-link">
+      <img src="Logo 1.png" alt="Logo" class="footer-logo">
+      </a>
+      <p>Your trusted partner for ML Diamonds & Pilot Services.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#whyus">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+<!-- Contact -->
+<div class="footer-section contact">
+  <h3>Contact</h3>
+  <p>Email: <a href="mailto:support@eggfriedrice.com">support@eggfriedrice.com</a></p>
+  <p>Facebook: <a href="#">@EggFriedRiceDiscountedGameCredits</a></p>
+  <p>Discord: <a href="#">Join Our Server</a></p>
+
+  <!-- Facebook Icon -->
+  <div class="footer-socials">
+    <a href="https://www.facebook.com/eggfriedricemlbb.store" target="_blank" class="social-icon">
+      <i class='bx bxl-facebook-circle'></i>
+    </a>
+  </div>
+</div>
+
+<!-- Mobile off-canvas panel (paste right after </header>) -->
+<div id="mobile-panel" class="mobile-panel" aria-hidden="true">
+  <button id="mobile-close" class="mobile-close" aria-label="Close menu">✕</button>
+  <nav class="mobile-nav">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#whyus">Why Us</a></li>
+      <li><a href="#contact">Top Up Now</a></li>
+    </ul>
+  </nav>
+</div>
+
+
+</body>
+</html>
