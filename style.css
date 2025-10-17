@@ -808,9 +808,13 @@ header { overflow: visible !important; }
 /* prevent background scrolling when open — class toggled by JS */
 body.nav-open { overflow: hidden !important; touch-action: none !important; }
 
-
-
-
-
-
-
+.rights-fixed {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  color: #aaa;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 13px;
+  z-index: 1000;
+}
